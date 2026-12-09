@@ -380,6 +380,7 @@ body.wk #weekView{display:grid}body.wk #dayView,body.mo #dayView{display:none}
 .ghs input{height:46px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--paper);font-size:16px;width:100%}
 .ghs .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .ghs label{font-size:12px;color:var(--mute);display:grid;gap:4px}
+.masked{-webkit-text-security:disc}
 .ghs .msg{min-height:20px;font-size:13px;color:var(--s);margin:0}
 .ghs a{color:var(--l)}
 </style>
@@ -394,7 +395,7 @@ body.wk #weekView{display:grid}body.wk #dayView,body.mo #dayView{display:none}
     <li>Permissions → Repository permissions → <b>Contents: Read and write</b></li>
     <li><b>Generate token</b> → 나온 토큰(<code>github_pat_…</code>) 복사</li>
   </ol>
-  <label>토큰<input id="ghTok" type="password" placeholder="github_pat_…" spellcheck="false"></label>
+  <label>토큰<input id="ghTok" type="text" class="masked" placeholder="github_pat_…" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off" data-form-type="other"></label>
   <div class="row2"><label>계정<input id="ghOwner" value="ssibassiba"></label><label>저장소<input id="ghRepo" value="haruharu-data"></label></div>
   <p class="msg" id="ghMsg"></p>
   <button class="go" type="submit">연결하기</button>
@@ -865,6 +866,10 @@ $('ghForm').onsubmit=async ev=>{ev.preventDefault();const token=$('ghTok').value
 $('ghLocal').onclick=()=>{$('gh').hidden=true};
 $('ghLink').onclick=()=>ghSetup(true);
 $('ghOff').onclick=()=>{try{localStorage.removeItem(GHK)}catch(e){}location.reload()};
+
+/* ---------- 자동 완성 끄기 (키체인 확인창 방지) ---------- */
+{const off=el=>{if(!el)return;for(const i of el.querySelectorAll?el.querySelectorAll('input:not([type=checkbox]),textarea'):[]){if(i.dataset.noaf)continue;i.dataset.noaf=1;i.setAttribute('autocomplete','off');i.setAttribute('autocorrect','off');i.setAttribute('data-form-type','other');i.setAttribute('data-lpignore','true')}};
+ off(document);new MutationObserver(ms=>{for(const m of ms)for(const n of m.addedNodes)if(n.nodeType===1){off(n);if(n.matches&&n.matches('input,textarea')&&n.parentNode)off(n.parentNode)}}).observe(document.body,{childList:true,subtree:true})}
 
 /* ---------- boot ---------- */
 const setHH=()=>document.documentElement.style.setProperty('--hh',document.querySelector('.top').offsetHeight+'px');setHH();addEventListener('resize',()=>{setHH();if(view==='day')renderSheet()});
