@@ -814,7 +814,6 @@ const HEX={w:'#e2810b',l:'#1f5eff',s:'#e3241b',p:'#9a2fb0',a:'#99602f'};
 $('copy').onclick=async()=>{const E=day.entries,hs=E.map(e=>e.h),lo=Math.min(5,...hs),hi=Math.max(24,...hs),T=[],H=[];
  const line=(t,h)=>{T.push(t);H.push(`<div>${h||'<br>'}</div>`)};const col=(c,t)=>`<span style="color:${HEX[c]}">${esc(t)}</span>`;
  line($('title').textContent,esc($('title').textContent));line('');
- line(CATS.map(c=>c[1]).join(' '),CATS.map(([k,n])=>col(k,n)).join(' '));line('');
  line('• 할 일','• <b>할 일</b>');for(const[k]of TODO)for(const t of day.todo[k]||[])line((t.d?'✓ ':'○ ')+t.x,esc((t.d?'✓ ':'○ ')+t.x))
  line('');line('==============','==============');
  for(let h=lo;h<=hi;h++){if(h%4===3&&h>lo)line('———','———');let ts='',hs2='',pm=-1;
